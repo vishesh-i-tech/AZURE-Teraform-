@@ -1,0 +1,21 @@
+storage_accounts:
+  stsampledevae01:
+    enabled: false
+    name: "stsampledevae01"
+    resource_group_key: "rg-sample-dev-ae-01"
+    account_tier: "Standard"
+    account_replication_type: "LRS"
+    public_network_access_enabled: false
+
+    containers:
+      application:
+        name: application
+        container_access_type: private
+
+    file_shares:
+      application:
+        name: application
+        quota: 100
+      # logs:
+      #   name: logs
+      #   quota: 50

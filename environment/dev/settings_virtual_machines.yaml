@@ -1,0 +1,12 @@
+virtual_machines:
+  vm-sample-dev-ae-01:
+    enabled: false
+    name: "vm-sample-dev-ae-01"
+    resource_group_key: "rg-sample-dev-ae-01"
+    vnet_key: "hub"
+    subnet_key: "workload"
+    size: "Standard_B2s"
+    admin_username: "azureuser"
+    public_ip_enabled: true
+    os_disk_type: "Standard_LRS"
+    vm_admin_password: "Password123!"

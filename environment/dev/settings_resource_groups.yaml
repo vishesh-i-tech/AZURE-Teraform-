@@ -1,0 +1,7 @@
+resource_groups:
+  rg-sample-dev-ae-01:
+    enabled: true
+    name: "rg-sample-dev-ae-01"
+  rg-sample-dev-ae-02:
+    enabled: false
+    name: "rg-sample-dev-ae-02"

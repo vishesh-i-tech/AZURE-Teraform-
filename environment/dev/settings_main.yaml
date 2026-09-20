@@ -1,0 +1,8 @@
+subscription_id: "c10d7f17-d9e3-4bad-ae5a-bd748d701142"
+vm_admin_password: "Password123!"
+
+location: "centralindia"
+
+tags:
+  Environment: "dev"
+  Example: "sample"

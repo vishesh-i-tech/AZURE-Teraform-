@@ -1,0 +1,14 @@
+virtual_networks:
+  hub:
+    enabled: false
+    name: "vnet-sample-dev-ae-01"
+    resource_group_key: "rg-sample-dev-ae-01"
+    address_space:
+      - "10.10.0.0/16"
+    dns_servers: []
+    subnets:
+      workload:
+        enabled: false
+        name: "snet-workload"
+        address_prefixes:
+          - "10.10.1.0/24"
