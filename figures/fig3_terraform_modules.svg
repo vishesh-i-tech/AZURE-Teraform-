@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="825" viewBox="0 0 1240 825">
+  <rect x="0" y="0" width="1240" height="825" fill="#FFFFFF"/>
+  <rect x="25" y="20" width="575" height="156" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.7"/>
+  <text x="39" y="41" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#1B365D">YAML Configuration Layer (environment/dev/)</text>
+  <rect x="39" y="52" width="266" height="33" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.0"/>
+  <text x="47" y="66" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#1B365D">settings_main.yaml</text>
+  <text x="47" y="79" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#374151">location, tags, key_vault</text>
+  <rect x="315" y="52" width="266" height="33" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.0"/>
+  <text x="323" y="66" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#1B365D">settings_resource_groups.yaml</text>
+  <text x="323" y="79" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#374151">resource_groups map</text>
+  <rect x="39" y="91" width="266" height="33" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.0"/>
+  <text x="47" y="105" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#1B365D">settings_vnet.yaml</text>
+  <text x="47" y="118" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#374151">virtual_networks &amp; subnets</text>
+  <rect x="315" y="91" width="266" height="33" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.0"/>
+  <text x="323" y="105" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#1B365D">settings_storage_accounts.yaml</text>
+  <text x="323" y="118" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#374151">storage, containers, shares</text>
+  <rect x="39" y="130" width="266" height="33" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.0"/>
+  <text x="47" y="144" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="700" fill="#1B365D">settings_virtual_machines.yaml</text>
+  <text x="47" y="157" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#374151">VMs, computer_name, keys</text>
+  <rect x="620" y="20" width="285" height="156" rx="4" fill="#F4F8FC" stroke="#1B365D" stroke-width="1.7"/>
+  <text x="634" y="41" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.2" font-weight="700" fill="#1B365D">Root Variables (terraform/variables.tf)</text>
+  <text x="634" y="66" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="400" fill="#111827">• subscription_id (string, default=null)</text>
+  <text x="634" y="86" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="400" fill="#111827">• vm_admin_password (sensitive, null)</text>
+  <text x="634" y="106" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="400" fill="#111827">• key_vault_name (optional override)</text>
+  <text x="634" y="126" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="400" fill="#111827">• key_vault_resource_group_name</text>
+  <text x="634" y="146" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.5" font-weight="400" fill="#111827">• vm_admin_password_secret_name</text>
+  <rect x="925" y="20" width="290" height="156" rx="4" fill="#F4F8FC" stroke="#2B5B84" stroke-width="1.7"/>
+  <text x="939" y="41" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1B365D">Azure Key Vault Lookup (virtual_machines.tf)</text>
+  <rect x="939" y="54" width="262" height="50" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.1"/>
+  <text x="1070" y="73" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.8" font-weight="700" fill="#1B365D">data &quot;azurerm_key_vault&quot; &quot;this&quot;</text>
+  <text x="1070" y="91" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.8" font-weight="400" fill="#374151">count = (enabled VMs &gt; 0 &amp;&amp; kv_enabled) ? 1 : 0</text>
+  <rect x="939" y="112" width="262" height="50" rx="3" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.1"/>
+  <text x="1070" y="131" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.8" font-weight="700" fill="#1B365D">data &quot;azurerm_key_vault_secret&quot;</text>
+  <text x="1070" y="149" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.5" font-weight="400" fill="#2B5B84">name = &quot;vm-admin-password&quot; (kv-aziac-dev-vishesh01)</text>
+  <rect x="25" y="226" width="1190" height="150" rx="5" fill="#F8FAFC" stroke="#1B365D" stroke-width="2.0"/>
+  <rect x="25" y="226" width="1190" height="28" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1.5"/>
+  <text x="40" y="245" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Terraform Root Composition Layer (terraform/)  —  Terraform &gt;= 1.5.0  |  Provider hashicorp/azurerm &gt;= 4.2.0 (locked 5.5.0)</text>
+  <rect x="40" y="266" width="255" height="96" rx="4" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+  <text x="167.5" y="285" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.8" font-weight="700" fill="#1B365D">terraform.tf &amp; locals.tf</text>
+  <text x="52" y="304" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#111827">• fileset() + yamldecode() + merge()</text>
+  <text x="52" y="321" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#111827">• subscription_id safe fallback</text>
+  <text x="52" y="338" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#111827">• effective_vm_admin_password</text>
+  <text x="52" y="354" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="400" fill="#374151">• provider azurerm (env_dir: dev)</text>
+  <rect x="315" y="266" width="166" height="96" rx="4" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1.3"/>
+  <text x="398.0" y="288" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#1B365D">resource_groups.tf</text>
+  <text x="398.0" y="310" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="600" fill="#2B5B84">module.resource_groups</text>
+  <text x="398.0" y="332" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="400" fill="#374151">for_each: enabled RGs</text>
+  <rect x="493" y="266" width="166" height="96" rx="4" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1.3"/>
+  <text x="576.0" y="288" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#1B365D">virtual_networks.tf</text>
+  <text x="576.0" y="310" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="600" fill="#2B5B84">module.virtual_networks</text>
+  <text x="576.0" y="332" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="400" fill="#374151">builds local.subnets map</text>
+  <rect x="671" y="266" width="166" height="96" rx="4" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1.3"/>
+  <text x="754.0" y="288" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#1B365D">storage_accounts.tf</text>
+  <text x="754.0" y="310" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="600" fill="#2B5B84">module.storage_accounts</text>
+  <text x="754.0" y="332" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="400" fill="#374151">for_each: enabled SAs</text>
+  <rect x="849" y="266" width="166" height="96" rx="4" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1.3"/>
+  <text x="932.0" y="288" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.5" font-weight="700" fill="#1B365D">virtual_machines.tf</text>
+  <text x="932.0" y="310" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="9.3" font-weight="600" fill="#2B5B84">module.virtual_machines</text>
+  <text x="932.0" y="332" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.2" font-weight="400" fill="#374151">resolves KV secret + keys</text>
+  <rect x="1030" y="266" width="170" height="96" rx="4" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.3"/>
+  <text x="1115" y="285" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="10.8" font-weight="700" fill="#1B365D">outputs.tf</text>
+  <text x="1040" y="305" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#111827">• resource_groups</text>
+  <text x="1040" y="320" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#111827">• virtual_networks</text>
+  <text x="1040" y="335" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#111827">• storage_accounts</text>
+  <text x="1040" y="350" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="9.2" font-weight="400" fill="#111827">• virtual_machine_public_ips</text>
+  <path d="M 130.0,176.0 L 130.0,220.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="130.0,226.0 126.6,219.0 133.4,219.0" fill="#1B365D"/>
+  <path d="M 762.0,176.0 L 762.0,200.0 L 220.0,200.0 L 220.0,220.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="220.0,226.0 216.6,219.0 223.4,219.0" fill="#1B365D"/>
+  <path d="M 1070.0,176.0 L 1070.0,200.0 L 932.0,200.0 L 932.0,260.8" fill="none" stroke="#2B5B84" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5,3"/>
+  <polygon points="932.0,266.0 928.6,259.0 935.4,259.0" fill="#2B5B84"/>
+  <rect x="92.08" y="192.25" width="75.84" height="15.5" fill="#FFFFFF"/>
+  <text x="130" y="203.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#1B365D">yamldecode()</text>
+  <rect x="479.42" y="192.25" width="81.16" height="15.5" fill="#FFFFFF"/>
+  <text x="520" y="203.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#1B365D">var overrides</text>
+  <rect x="958.76" y="192.25" width="86.48" height="15.5" fill="#FFFFFF"/>
+  <text x="1002" y="203.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#2B5B84">admin_password</text>
+  <rect x="25" y="440" width="278" height="310" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.7"/>
+  <rect x="25" y="440" width="278" height="28" rx="3" fill="#2B5B84" stroke="#1B365D" stroke-width="1.4"/>
+  <text x="164.0" y="459" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FFFFFF">modules/resource_group</text>
+  <rect x="35" y="476" width="258" height="82" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="43" y="492" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Inputs (variables.tf)</text>
+  <text x="41" y="508" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• name (string)</text>
+  <text x="41" y="521" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• location (string)</text>
+  <text x="41" y="534" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• tags (map(string))</text>
+  <rect x="35" y="564" width="258" height="118" rx="3" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1"/>
+  <text x="43" y="580" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Azure Resources (main.tf)</text>
+  <text x="41" y="597" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_resource_group.this</text>
+  <text x="41" y="612.5" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">  name: rg-sample-dev-ae-01</text>
+  <text x="41" y="628.0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">  location: centralindia</text>
+  <rect x="35" y="688" width="258" height="52" rx="3" fill="#F4F8FC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="43" y="703" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Outputs (outputs.tf)</text>
+  <text x="43" y="721" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.8" font-weight="400" fill="#2B5B84">id, name, location</text>
+  <path d="M 398.0,362.0 L 398.0,403.0 L 164.0,403.0 L 164.0,434.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="164.0,440.0 160.6,433.0 167.4,433.0" fill="#1B365D"/>
+  <rect x="262.4" y="395.5" width="37.2" height="15" fill="#FFFFFF"/>
+  <text x="281.0" y="406.15" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#1B365D">calls</text>
+  <rect x="329" y="440" width="278" height="310" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.7"/>
+  <rect x="329" y="440" width="278" height="28" rx="3" fill="#2B5B84" stroke="#1B365D" stroke-width="1.4"/>
+  <text x="468.0" y="459" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FFFFFF">modules/virtual_network</text>
+  <rect x="339" y="476" width="258" height="82" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="347" y="492" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Inputs (variables.tf)</text>
+  <text x="345" y="508" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• name, resource_group_name</text>
+  <text x="345" y="521" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• location, address_space</text>
+  <text x="345" y="534" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• dns_servers, subnets, tags</text>
+  <rect x="339" y="564" width="258" height="118" rx="3" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1"/>
+  <text x="347" y="580" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Azure Resources (main.tf)</text>
+  <text x="345" y="597" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_virtual_network.this</text>
+  <text x="345" y="612.5" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_subnet.this (for_each)</text>
+  <text x="345" y="628.0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">  name: snet-workload</text>
+  <rect x="339" y="688" width="258" height="52" rx="3" fill="#F4F8FC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="347" y="703" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Outputs (outputs.tf)</text>
+  <text x="347" y="721" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.8" font-weight="400" fill="#2B5B84">id, name, subnets ({id, name})</text>
+  <path d="M 576.0,362.0 L 576.0,403.0 L 468.0,403.0 L 468.0,434.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="468.0,440.0 464.6,433.0 471.4,433.0" fill="#1B365D"/>
+  <rect x="503.4" y="395.5" width="37.2" height="15" fill="#FFFFFF"/>
+  <text x="522.0" y="406.15" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#1B365D">calls</text>
+  <rect x="633" y="440" width="278" height="310" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.7"/>
+  <rect x="633" y="440" width="278" height="28" rx="3" fill="#2B5B84" stroke="#1B365D" stroke-width="1.4"/>
+  <text x="772.0" y="459" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FFFFFF">modules/storage_account</text>
+  <rect x="643" y="476" width="258" height="82" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="651" y="492" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Inputs (variables.tf)</text>
+  <text x="649" y="508" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• name, resource_group_name</text>
+  <text x="649" y="521" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• account_tier, replication_type</text>
+  <text x="649" y="534" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• public_network_access_enabled=false</text>
+  <text x="649" y="547" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• containers, file_shares, tags</text>
+  <rect x="643" y="564" width="258" height="118" rx="3" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1"/>
+  <text x="651" y="580" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Azure Resources (main.tf)</text>
+  <text x="649" y="597" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_storage_account.this</text>
+  <text x="649" y="612.5" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">  min_tls_version = TLS1_2</text>
+  <text x="649" y="628.0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">  allow_nested_items_to_be_public=false</text>
+  <text x="649" y="643.5" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_storage_container.this</text>
+  <text x="649" y="659.0" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_storage_share.this</text>
+  <rect x="643" y="688" width="258" height="52" rx="3" fill="#F4F8FC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="651" y="703" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Outputs (outputs.tf)</text>
+  <text x="651" y="721" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.8" font-weight="400" fill="#2B5B84">id, name, primary_blob_endpoint</text>
+  <path d="M 754.0,362.0 L 754.0,403.0 L 772.0,403.0 L 772.0,434.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="772.0,440.0 768.6,433.0 775.4,433.0" fill="#1B365D"/>
+  <rect x="744.4" y="395.5" width="37.2" height="15" fill="#FFFFFF"/>
+  <text x="763.0" y="406.15" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#1B365D">calls</text>
+  <rect x="937" y="440" width="278" height="310" rx="5" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.7"/>
+  <rect x="937" y="440" width="278" height="28" rx="3" fill="#2B5B84" stroke="#1B365D" stroke-width="1.4"/>
+  <text x="1076.0" y="459" text-anchor="middle" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="700" fill="#FFFFFF">modules/virtual_machine</text>
+  <rect x="947" y="476" width="258" height="82" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="955" y="492" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Inputs (variables.tf)</text>
+  <text x="953" y="508" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• name, computer_name (1-15 ch)</text>
+  <text x="953" y="521" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• resource_group_name, subnet_id</text>
+  <text x="953" y="534" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• admin_username, admin_password</text>
+  <text x="953" y="547" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">• public_ip_enabled, os_disk_type</text>
+  <rect x="947" y="564" width="258" height="118" rx="3" fill="#EAF2FA" stroke="#2B5B84" stroke-width="1"/>
+  <text x="955" y="580" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Azure Resources (main.tf)</text>
+  <text x="953" y="597" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_public_ip.this (count)</text>
+  <text x="953" y="612.5" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_network_interface.this</text>
+  <text x="953" y="628.0" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.6" font-weight="400" fill="#111827">azurerm_windows_virtual_machine.this</text>
+  <text x="953" y="643.5" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="8.6" font-weight="400" fill="#111827">  WindowsServer 2022 Datacenter</text>
+  <rect x="947" y="688" width="258" height="52" rx="3" fill="#F4F8FC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="955" y="703" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#1B365D">Outputs (outputs.tf)</text>
+  <text x="955" y="721" text-anchor="start" font-family="Consolas, Courier New, monospace" font-size="8.8" font-weight="400" fill="#2B5B84">id, name, public_ip_address</text>
+  <path d="M 932.0,362.0 L 932.0,403.0 L 1076.0,403.0 L 1076.0,434.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="1076.0,440.0 1072.6,433.0 1079.4,433.0" fill="#1B365D"/>
+  <rect x="985.4" y="395.5" width="37.2" height="15" fill="#FFFFFF"/>
+  <text x="1004.0" y="406.15" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9" font-weight="600" fill="#1B365D">calls</text>
+  <path d="M 164.0,750.0 L 164.0,778.0 L 419.0,778.0 L 419.0,755.2" fill="none" stroke="#2B5B84" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="419.0,750.0 422.4,757.0 415.6,757.0" fill="#2B5B84"/>
+  <path d="M 164.0,778.0 L 723.0,778.0 L 723.0,755.2" fill="none" stroke="#2B5B84" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="723.0,750.0 726.4,757.0 719.6,757.0" fill="#2B5B84"/>
+  <path d="M 164.0,778.0 L 1027.0,778.0 L 1027.0,755.2" fill="none" stroke="#2B5B84" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="1027.0,750.0 1030.4,757.0 1023.6,757.0" fill="#2B5B84"/>
+  <path d="M 539.0,750.0 L 539.0,804.0 L 1132.0,804.0 L 1132.0,755.2" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="1132.0,750.0 1135.4,757.0 1128.6,757.0" fill="#1B365D"/>
+  <rect x="179.94" y="770.25" width="230.12" height="15.5" fill="#FFFFFF"/>
+  <text x="295" y="781.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#2B5B84">resource_group_key -&gt; resource_group_name</text>
+  <rect x="738.56" y="796.25" width="192.88" height="15.5" fill="#FFFFFF"/>
+  <text x="835" y="807.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#1B365D">vnet_key + subnet_key -&gt; subnet_id</text>
+</svg>

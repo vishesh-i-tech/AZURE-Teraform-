@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="680" viewBox="0 0 1220 680">
+  <rect x="0" y="0" width="1220" height="680" fill="#FFFFFF"/>
+  <rect x="25" y="16" width="1170" height="40" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="42" y="41" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1B365D">Legend:</text>
+  <rect x="108" y="26" width="22" height="18" rx="2" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="138" y="40" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Implemented &amp; Verified Step</text>
+  <rect x="325" y="26" width="22" height="18" rx="2" fill="#F4F8FC" stroke="#2B5B84" stroke-width="1.6"/>
+  <rect x="328" y="29" width="16" height="12" rx="1" fill="none" stroke="#2B5B84" stroke-width="0.9"/>
+  <text x="355" y="40" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Workflow Gate (UI Reviewer Lock on Pro/Public)</text>
+  <rect x="655" y="26" width="22" height="18" rx="2" fill="#F3F5F7" stroke="#64748B" stroke-width="1.4"/>
+  <text x="685" y="40" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Failure / Abort Branch</text>
+  <rect x="845" y="26" width="22" height="18" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="875" y="40" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#111827">Proposed Future Extension (Paper Sec. 6.5)</text>
+  <rect x="35" y="82" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="45" y="92" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="56.0" y="106" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="74" y="107" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">YAML Configuration</text>
+  <text x="47" y="127" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">environment/dev/settings*.yaml</text>
+  <text x="47" y="142" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Resource flags &amp; Key Vault ref</text>
+  <text x="47" y="157" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">(No plain-text secrets stored)</text>
+  <rect x="330" y="82" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="340" y="92" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="351.0" y="106" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="369" y="107" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Schema &amp; Policy Check</text>
+  <text x="342" y="127" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">scripts/validate_yaml.py</text>
+  <text x="342" y="142" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">CIDRs, naming, cross-refs, TC07</text>
+  <text x="342" y="157" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Blocks secrets in YAML (exit 1)</text>
+  <rect x="625" y="82" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="635" y="92" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="646.0" y="106" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="664" y="107" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Terraform Init &amp; Validate</text>
+  <text x="637" y="127" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">fmt -check, init, validate</text>
+  <text x="637" y="142" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">yamldecode() merges YAML</text>
+  <text x="637" y="157" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">for_each filters enabled: true</text>
+  <rect x="920" y="82" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="930" y="92" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="941.0" y="106" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="959" y="107" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Plan &amp; Key Vault Fetch</text>
+  <text x="932" y="127" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">terraform plan (azurerm &gt;= 4.2)</text>
+  <text x="932" y="142" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Reads vm-admin-password via</text>
+  <text x="932" y="157" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Key Vault if VM enabled</text>
+  <path d="M 270.0,125.0 L 324.8,125.0" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="330.0,125.0 323.0,128.4 323.0,121.6" fill="#1B365D"/>
+  <path d="M 447.5,168.0 L 447.5,202.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="447.5,208.0 444.1,201.0 450.9,201.0" fill="#1B365D"/>
+  <polygon points="447.5,208.0 509.5,238 447.5,268.0 385.5,238" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="447.5" y="236" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Schema &amp;</text>
+  <text x="447.5" y="250" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Policy Valid?</text>
+  <path d="M 509.5,238.0 L 588.0,238.0 L 588.0,125.0 L 619.8,125.0" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="625.0,125.0 618.0,128.4 618.0,121.6" fill="#1B365D"/>
+  <rect x="535.6" y="230.0" width="28.8" height="16" fill="#FFFFFF"/>
+  <text x="550" y="241.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#1B365D">Yes</text>
+  <path d="M 742.5,168.0 L 742.5,202.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="742.5,208.0 739.1,201.0 745.9,201.0" fill="#1B365D"/>
+  <polygon points="742.5,208.0 804.5,238 742.5,268.0 680.5,238" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="742.5" y="236" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Syntax &amp;</text>
+  <text x="742.5" y="250" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Modules OK?</text>
+  <path d="M 804.5,238.0 L 883.0,238.0 L 883.0,125.0 L 914.8,125.0" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="920.0,125.0 913.0,128.4 913.0,121.6" fill="#1B365D"/>
+  <rect x="831.6" y="230.0" width="28.8" height="16" fill="#FFFFFF"/>
+  <text x="846" y="241.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#1B365D">Yes</text>
+  <rect x="35" y="210" width="235" height="58" rx="4" fill="#F3F5F7" stroke="#64748B" stroke-width="1.4"/>
+  <text x="152.5" y="232" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827">Abort Pre-Deployment Run</text>
+  <text x="152.5" y="250" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#374151">Report schema, policy, or HCL errors</text>
+  <path d="M 385.5,238.0 L 275.2,238.0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="270.0,238.0 277.0,234.6 277.0,241.4" fill="#475569"/>
+  <rect x="314.4" y="230.0" width="23.200000000000003" height="16" fill="#FFFFFF"/>
+  <text x="326" y="241.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#475569">No</text>
+  <path d="M 742.5,268.0 L 742.5,286.0 L 180.0,286.0 L 180.0,273.2" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="180.0,268.0 183.4,275.0 176.6,275.0" fill="#475569"/>
+  <rect x="583.4" y="278.0" width="23.200000000000003" height="16" fill="#FFFFFF"/>
+  <text x="595" y="289.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#475569">No</text>
+  <path d="M 152.5,210.0 L 152.5,173.2" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="152.5,168.0 155.9,175.0 149.1,175.0" fill="#475569"/>
+  <rect x="114.58" y="183.25" width="75.84" height="15.5" fill="#FFFFFF"/>
+  <text x="152.5" y="194.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#475569">Fix &amp; Re-run</text>
+  <path d="M 1155.0,125.0 L 1186.0,125.0 L 1186.0,316.0 L 16.0,316.0 L 16.0,389.0 L 29.8,389.0" fill="none" stroke="#1B365D" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="35.0,389.0 28.0,392.4 28.0,385.6" fill="#1B365D"/>
+  <rect x="947.2" y="308.0" width="185.60000000000002" height="16" fill="#FFFFFF"/>
+  <text x="1040" y="319.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#1B365D">Generated Plan Ready for Review</text>
+  <rect x="35" y="346" width="235" height="86" rx="4" fill="#F4F8FC" stroke="#2B5B84" stroke-width="1.8"/>
+  <rect x="38" y="349" width="229" height="80" rx="2" fill="none" stroke="#2B5B84" stroke-width="0.8"/>
+  <rect x="45" y="356" width="22" height="20" rx="3" fill="#2B5B84" stroke="#2B5B84" stroke-width="1"/>
+  <text x="56.0" y="370" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">5</text>
+  <text x="74" y="371" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Human Approval Gate</text>
+  <text x="47" y="391" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">GitHub environment: dev</text>
+  <text x="47" y="406" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Reviewer lock on Pro/Public;</text>
+  <text x="47" y="421" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">auto-runs on Free private repo</text>
+  <rect x="330" y="346" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="340" y="356" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="351.0" y="370" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">6</text>
+  <text x="369" y="371" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Terraform Apply</text>
+  <text x="342" y="391" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">terraform apply -auto-approve</text>
+  <text x="342" y="406" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Provisions RG, VNet, Storage,</text>
+  <text x="342" y="421" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">and Windows VM (9 resources)</text>
+  <rect x="625" y="346" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="635" y="356" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="646.0" y="370" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">7</text>
+  <text x="664" y="371" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Post-Deploy Security Check</text>
+  <text x="637" y="391" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">scripts/post_deploy_audit.py</text>
+  <text x="637" y="406" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Verifies TLS1_2, no public blob,</text>
+  <text x="637" y="421" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">network disabled, shared key off</text>
+  <rect x="920" y="346" width="235" height="86" rx="4" fill="#EAF2FA" stroke="#1B365D" stroke-width="1.8"/>
+  <rect x="930" y="356" width="22" height="20" rx="3" fill="#1B365D" stroke="#1B365D" stroke-width="1"/>
+  <text x="941.0" y="370" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">8</text>
+  <text x="959" y="371" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1B365D">Audit Report &amp; Log</text>
+  <text x="932" y="391" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">reports/audit_*.json &amp; .md</text>
+  <text x="932" y="406" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">Commit SHA, UTC time, outputs,</text>
+  <text x="932" y="421" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151">GitHub Step Summary + Artifact</text>
+  <path d="M 152.5,432.0 L 152.5,456.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="152.5,462.0 149.1,455.0 155.9,455.0" fill="#1B365D"/>
+  <polygon points="152.5,462.0 214.5,492 152.5,522.0 90.5,492" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="152.5" y="490" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Plan</text>
+  <text x="152.5" y="504" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Approved?</text>
+  <path d="M 214.5,492.0 L 294.0,492.0 L 294.0,389.0 L 324.8,389.0" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="330.0,389.0 323.0,392.4 323.0,385.6" fill="#1B365D"/>
+  <rect x="241.6" y="484.0" width="28.8" height="16" fill="#FFFFFF"/>
+  <text x="256" y="495.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#1B365D">Yes</text>
+  <path d="M 152.5,522.0 L 152.5,550.8" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="152.5,556.0 149.1,549.0 155.9,549.0" fill="#475569"/>
+  <rect x="162.9" y="530.0" width="23.200000000000003" height="16" fill="#FFFFFF"/>
+  <text x="174.5" y="541.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#475569">No</text>
+  <rect x="35" y="556" width="235" height="56" rx="4" fill="#F3F5F7" stroke="#64748B" stroke-width="1.4"/>
+  <text x="152.5" y="578" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827">Cancel Deployment</text>
+  <text x="152.5" y="595" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#374151">Retain existing Azure state</text>
+  <path d="M 447.5,432.0 L 447.5,456.8" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="447.5,462.0 444.1,455.0 450.9,455.0" fill="#1B365D"/>
+  <polygon points="447.5,462.0 509.5,492 447.5,522.0 385.5,492" fill="#FFFFFF" stroke="#1B365D" stroke-width="1.6"/>
+  <text x="447.5" y="490" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Apply</text>
+  <text x="447.5" y="504" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#111827">Succeeded?</text>
+  <path d="M 509.5,492.0 L 588.0,492.0 L 588.0,389.0 L 619.8,389.0" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="625.0,389.0 618.0,392.4 618.0,385.6" fill="#1B365D"/>
+  <rect x="535.6" y="484.0" width="28.8" height="16" fill="#FFFFFF"/>
+  <text x="550" y="495.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#1B365D">Yes</text>
+  <path d="M 447.5,522.0 L 447.5,550.8" fill="none" stroke="#475569" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3"/>
+  <polygon points="447.5,556.0 444.1,549.0 450.9,549.0" fill="#475569"/>
+  <rect x="457.9" y="530.0" width="23.200000000000003" height="16" fill="#FFFFFF"/>
+  <text x="469.5" y="541.5" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#475569">No</text>
+  <rect x="330" y="556" width="235" height="56" rx="4" fill="#F3F5F7" stroke="#64748B" stroke-width="1.4"/>
+  <text x="447.5" y="578" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827">Log Failure &amp; Remediate</text>
+  <text x="447.5" y="595" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#374151">Inspect partial state / destroy</text>
+  <path d="M 860.0,389.0 L 914.8,389.0" fill="none" stroke="#1B365D" stroke-width="1.6" stroke-linejoin="round"/>
+  <polygon points="920.0,389.0 913.0,392.4 913.0,385.6" fill="#1B365D"/>
+  <rect x="625" y="494" width="530" height="118" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="890.0" y="517" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#475569">Proposed Extensions — Future Evaluation (Paper Sec. 6.5)</text>
+  <rect x="643" y="532" width="238" height="64" rx="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="762" y="556" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827">Configuration-Drift Detection</text>
+  <text x="762" y="575" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#374151">Compare live Azure vs. declared YAML</text>
+  <rect x="899" y="532" width="238" height="64" rx="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <text x="1018" y="556" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#111827">Pre-Deployment Cost Estimation</text>
+  <text x="1018" y="575" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#374151">SKU estimates vs. billing comparison</text>
+  <path d="M 1037.5,432.0 L 1037.5,488.8" fill="none" stroke="#64748B" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5,4"/>
+  <polygon points="1037.5,494.0 1034.1,487.0 1040.9,487.0" fill="#64748B"/>
+  <rect x="991.6" y="456.25" width="91.80000000000001" height="15.5" fill="#FFFFFF"/>
+  <text x="1037.5" y="467.325" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#475569">Future Feedback</text>
+  <text x="610.0" y="652" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" font-weight="400" fill="#374151" font-style="italic">Note: Solid steps 1-4 and 6-8 are implemented and verified end-to-end; Step 5 UI reviewer lock requires GitHub Pro/Public plan.</text>
+</svg>
