@@ -15,7 +15,7 @@ This repository provides a reusable, configuration-driven Infrastructure-as-Code
 ```text
 .
 ├── .github/workflows/
-│   └── terraform.yml                     # CI/CD pipeline (fmt, validate, plan, apply)
+│   └── terraform.yml                     # CI/CD pipeline (schema/policy check, fmt, validate, plan, apply, audit)
 ├── environment/
 │   └── dev/
 │       ├── settings_main.yaml            # Global location, tags, and Key Vault reference
@@ -28,6 +28,9 @@ This repository provides a reusable, configuration-driven Infrastructure-as-Code
 │   ├── virtual_network/                  # azurerm_virtual_network + azurerm_subnet
 │   ├── storage_account/                  # azurerm_storage_account + containers + file shares
 │   └── virtual_machine/                  # azurerm_public_ip + azurerm_network_interface + azurerm_windows_virtual_machine
+├── scripts/
+│   ├── validate_yaml.py                  # Pre-Terraform YAML schema and static security policy validator
+│   └── post_deploy_audit.py              # Post-deployment Azure security check and audit report generator
 └── terraform/
     ├── terraform.tf                      # Terraform & azurerm provider configuration
     ├── locals.tf                         # Loads and merges environment/dev/settings*.yaml via yamldecode()
@@ -74,7 +77,13 @@ Then update the non-secret `key_vault` section in `environment/dev/settings_main
 
 ## Local Run Commands
 
-Run from `terraform/`:
+Run pre-Terraform YAML schema & policy validation from the repository root:
+
+```powershell
+python scripts/validate_yaml.py --env dev
+```
+
+Run Terraform commands from `terraform/`:
 
 ```powershell
 terraform fmt -check -recursive ..
@@ -82,6 +91,12 @@ terraform init
 terraform validate
 terraform plan
 terraform apply
+```
+
+Run post-deployment security verification & audit log generation from the repository root:
+
+```powershell
+python scripts/post_deploy_audit.py --env dev
 ```
 
 To clean up deployed Azure resources:
@@ -95,9 +110,9 @@ terraform destroy
 ## GitHub Actions CI/CD Setup
 
 The workflow `.github/workflows/terraform.yml` runs a hybrid pipeline:
-1. **`ci_validate`** (`ubuntu-latest`): runs `terraform fmt -check -recursive`, `terraform init -backend=false`, and `terraform validate` with no Azure credentials required.
-2. **`plan`** (`self-hosted`): verifies the authorized `az login` session, runs `terraform init`, and executes `terraform plan` (retrieving `vm-admin-password` live from `kv-aziac-dev-vishesh01`).
-3. **`apply`** (`self-hosted`, `environment: dev`): runs `terraform apply -auto-approve` on pushes to `main` (or manual `workflow_dispatch` with `action=apply`), supporting optional GitHub Environment required-reviewer approval.
+1. **`ci_validate`** (`ubuntu-latest`): runs `python scripts/validate_yaml.py --env dev`, `terraform fmt -check -recursive`, `terraform init -backend=false`, and `terraform validate` with no Azure credentials required.
+2. **`plan`** (`self-hosted`): re-checks YAML policy, verifies the authorized `az login` session, runs `terraform init`, and executes `terraform plan` (retrieving `vm-admin-password` live from `kv-aziac-dev-vishesh01`).
+3. **`apply`** (`self-hosted`, `environment: dev`): runs `terraform apply -auto-approve`, runs `python scripts/post_deploy_audit.py --env dev`, and uploads the audit report artifact. Enable **Required reviewers** in GitHub **Settings → Environments → `dev`** to enforce human approval before `apply`.
 
 Setup steps for the self-hosted runner:
 1. Ensure this host is signed in with `az login` and has `get`/`list` access to `kv-aziac-dev-vishesh01`.

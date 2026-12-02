@@ -23,12 +23,23 @@ permissions:
 
 jobs:
   ci_validate:
-    name: Format and Syntax Validate
+    name: Schema, Policy, and Syntax Validate
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YAML Validation Dependencies
+        run: pip install pyyaml
+
+      - name: Pre-Terraform YAML Schema and Security Policy Check
+        run: python scripts/validate_yaml.py --env dev
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
@@ -54,6 +65,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Pre-Terraform YAML Schema and Security Policy Check
+        run: python scripts/validate_yaml.py --env dev
 
       - name: Verify Azure CLI Session
         run: az account show --query "{name:name, id:id, state:state}" -o table
@@ -89,3 +103,14 @@ jobs:
       - name: Terraform Apply
         working-directory: terraform
         run: terraform apply -auto-approve -input=false
+
+      - name: Post-Deployment Security Check and Audit Report
+        run: python scripts/post_deploy_audit.py --env dev
+
+      - name: Upload Deployment Audit Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-audit-report
+          path: reports/
+          retention-days: 30
