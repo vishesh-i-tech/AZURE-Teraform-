@@ -24,7 +24,11 @@ resource "azurerm_network_interface" "this" {
 }
 
 resource "azurerm_windows_virtual_machine" "this" {
-  name                  = var.name
+  name = var.name
+  computer_name = coalesce(
+    try(length(trimspace(var.computer_name)) > 0 ? var.computer_name : null, null),
+    trim(substr(var.name, 0, min(length(var.name), 15)), "-")
+  )
   resource_group_name   = var.resource_group_name
   location              = var.location
   size                  = var.size

@@ -1,7 +1,10 @@
-subscription_id: "c10d7f17-d9e3-4bad-ae5a-bd748d701142"
-vm_admin_password: "Password123!"
-
 location: "centralindia"
+
+key_vault:
+  enabled: true
+  name: "kv-aziac-dev-vishesh01"
+  resource_group_name: "rg-iac-kv-dev-01"
+  vm_admin_password_secret_name: "vm-admin-password"
 
 tags:
   Environment: "dev"

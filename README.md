@@ -1,31 +1,113 @@
-# Sample Terraform Solution
+# Azure IaC: A YAML-Driven Modular Terraform Framework
 
-This folder shows a minimal Azure Terraform layout based on the repository pattern:
+This repository provides a reusable, configuration-driven Infrastructure-as-Code (IaC) foundation for Microsoft Azure using modular Terraform, YAML environment configuration, Azure Key Vault secret retrieval, and GitHub Actions CI/CD.
 
-- `environment/<workspace>` contains one or more `settings*.yaml` files.
-- `terraform` merges those YAML files for the active Terraform workspace.
-- `modules` contains simple local modules.
+## Prerequisites
 
-## Included resources
+- **Terraform CLI**: `>= 1.5.0`
+- **AzureRM Provider**: `>= 4.2.0` (locked in `terraform/.terraform.lock.hcl`)
+- **Azure CLI (`az`)**: Signed in locally via `az login`
+- **Azure Subscription**: Active Azure subscription
+- **Azure Key Vault**: Prerequisite vault storing the Windows VM administrator password secret (never stored in YAML or Git)
 
-- Resource group
-- Virtual network with one subnet
-- Storage account
-- Windows virtual machine with NIC and optional public IP
+## Folder Structure
 
-## Usage
-
-From `sample/terraform`:
-
-```powershell
-terraform init
-terraform workspace new dev
-terraform workspace select dev
-terraform plan -var "subscription_id=<subscription-guid>" -var "vm_admin_password=<strong-password>"
+```text
+.
+├── .github/workflows/
+│   └── terraform.yml                     # CI/CD pipeline (fmt, validate, plan, apply)
+├── environment/
+│   └── dev/
+│       ├── settings_main.yaml            # Global location, tags, and Key Vault reference
+│       ├── settings_resource_groups.yaml # Resource group definitions
+│       ├── settings_vnet.yaml            # Virtual network and subnet definitions
+│       ├── settings_storage_accounts.yaml# Storage account, container, and file share settings
+│       └── settings_virtual_machines.yaml# Windows VM definitions (reference keys, no secrets)
+├── modules/
+│   ├── resource_group/                   # azurerm_resource_group
+│   ├── virtual_network/                  # azurerm_virtual_network + azurerm_subnet
+│   ├── storage_account/                  # azurerm_storage_account + containers + file shares
+│   └── virtual_machine/                  # azurerm_public_ip + azurerm_network_interface + azurerm_windows_virtual_machine
+└── terraform/
+    ├── terraform.tf                      # Terraform & azurerm provider configuration
+    ├── locals.tf                         # Loads and merges environment/dev/settings*.yaml via yamldecode()
+    ├── variables.tf                      # Optional variable overrides (subscription_id, vm_admin_password, key_vault_*)
+    ├── outputs.tf                        # Root outputs
+    ├── resource_groups.tf                # Instantiates resource_group modules via for_each
+    ├── virtual_networks.tf               # Instantiates virtual_network modules and maps subnet IDs
+    ├── storage_accounts.tf               # Instantiates storage_account modules
+    └── virtual_machines.tf               # Conditionally reads Key Vault secret & instantiates VM modules
 ```
 
-Notes:
+## YAML Configuration Fields
 
-- The storage account name in `environment/dev/settings_storage_accounts.yaml` must be globally unique.
-- `subscription_id` and `vm_admin_password` can be set in `environment/<workspace>/settings*.yaml`.
-- If `-var` is provided for `subscription_id` or `vm_admin_password`, that value takes precedence over the settings file value.
+All `environment/dev/settings*.yaml` files are merged by `terraform/locals.tf` using `yamldecode()`. Each resource block uses `enabled: true | false` so resources can be toggled without editing `.tf` code:
+
+- `settings_main.yaml`: `location`, `tags`, and `key_vault` (`enabled`, `name`, `resource_group_name`, `vm_admin_password_secret_name`).
+- `settings_resource_groups.yaml`: `resource_groups.<key>` with `enabled`, `name`, optional `location`/`tags`.
+- `settings_vnet.yaml`: `virtual_networks.<key>` with `enabled`, `name`, `resource_group_key`, `address_space`, `dns_servers`, and `subnets.<subkey>` (`enabled`, `name`, `address_prefixes`).
+- `settings_storage_accounts.yaml`: `storage_accounts.<key>` with `enabled`, globally unique `name`, `resource_group_key`, `account_tier`, `account_replication_type`, `public_network_access_enabled`, `containers`, and `file_shares`.
+- `settings_virtual_machines.yaml`: `virtual_machines.<key>` with `enabled`, `name`, `computer_name` (1–15 characters), `resource_group_key`, `vnet_key`, `subnet_key`, `size`, `admin_username`, `public_ip_enabled`, and `os_disk_type`.
+
+## Module Inputs and Outputs
+
+| Module | Key Inputs | Outputs |
+| --- | --- | --- |
+| `resource_group` | `name`, `location`, `tags` | `id`, `name`, `location` |
+| `virtual_network` | `name`, `resource_group_name`, `location`, `address_space`, `dns_servers`, `subnets`, `tags` | `id`, `name`, `subnets` |
+| `storage_account` | `name`, `resource_group_name`, `location`, `account_tier`, `account_replication_type`, `public_network_access_enabled`, `shared_access_key_enabled`, `containers`, `file_shares`, `tags` | `id`, `name`, `primary_blob_endpoint` |
+| `virtual_machine` | `name`, `computer_name`, `resource_group_name`, `location`, `size`, `admin_username`, `admin_password`, `subnet_id`, `public_ip_enabled`, `os_disk_type`, `tags` | `id`, `name`, `public_ip_address` |
+
+Root `terraform/outputs.tf` exposes: `resource_groups`, `virtual_networks`, `storage_accounts`, and `virtual_machine_public_ips`.
+
+## Azure Key Vault Prerequisite Setup
+
+Store the Windows VM password in a dedicated resource group so `terraform destroy` on `dev` does not delete the Key Vault:
+
+```powershell
+az group create --name rg-iac-kv-dev-01 --location centralindia
+az keyvault create --name <unique-kv-name> --resource-group rg-iac-kv-dev-01 --location centralindia --enable-rbac-authorization false
+az keyvault secret set --vault-name <unique-kv-name> --name vm-admin-password --value '<StrongPassword>'
+```
+
+Then update the non-secret `key_vault` section in `environment/dev/settings_main.yaml` (`enabled: true`, `name`, `resource_group_name`). If all VMs have `enabled: false`, Terraform skips Key Vault lookup and requires no VM password.
+
+## Local Run Commands
+
+Run from `terraform/`:
+
+```powershell
+terraform fmt -check -recursive ..
+terraform init
+terraform validate
+terraform plan
+terraform apply
+```
+
+To clean up deployed Azure resources:
+
+```powershell
+terraform destroy
+```
+
+*(Optionally, runtime overrides can be passed without writing secrets to files using `-var "subscription_id=<guid>"` or `-var "vm_admin_password=<password>"`.)*
+
+## GitHub Actions CI/CD Setup
+
+The workflow `.github/workflows/terraform.yml` runs a hybrid pipeline:
+1. **`ci_validate`** (`ubuntu-latest`): runs `terraform fmt -check -recursive`, `terraform init -backend=false`, and `terraform validate` with no Azure credentials required.
+2. **`plan`** (`self-hosted`): verifies the authorized `az login` session, runs `terraform init`, and executes `terraform plan` (retrieving `vm-admin-password` live from `kv-aziac-dev-vishesh01`).
+3. **`apply`** (`self-hosted`, `environment: dev`): runs `terraform apply -auto-approve` on pushes to `main` (or manual `workflow_dispatch` with `action=apply`), supporting optional GitHub Environment required-reviewer approval.
+
+Setup steps for the self-hosted runner:
+1. Ensure this host is signed in with `az login` and has `get`/`list` access to `kv-aziac-dev-vishesh01`.
+2. In GitHub **Settings → Actions → Runners → New self-hosted runner**, configure and start the runner on this Windows machine.
+3. *(Optional)* In **Settings → Environments → `dev`**, add Required Reviewers to pause before `apply`.
+4. *(If using GitHub-hosted `ubuntu-latest` for `plan`/`apply` in an organization/owner subscription instead, create a Service Principal with `Contributor` + Key Vault `get`/`list` access and use `azure/login@v2` with `AZURE_CREDENTIALS`.)*
+
+## Security Baseline and Current Limitations
+
+- **Built-in storage security defaults**: `modules/storage_account/main.tf` enforces `min_tls_version = "TLS1_2"` and `allow_nested_items_to_be_public = false`; `settings_storage_accounts.yaml` sets `public_network_access_enabled: false` and the module defaults `shared_access_key_enabled = false`.
+- **Single environment & local state**: Only the `dev` environment is configured (`locals.tf` uses `../environment/dev` with local `terraform.tfstate`). Keep `*.tfstate*` excluded via `.gitignore` because retrieved secrets appear in state. Because remote state is outside current scope, automated CI `apply` runs expect a clean target resource group (clean up `rg-sample-dev-ae-01` after testing CI deployment).
+- **Windows VM only**: `modules/virtual_machine` provisions Windows Server 2022 Datacenter Azure Edition (`computer_name` must be 1–15 characters).
+- **Globally unique storage name**: `name` in `environment/dev/settings_storage_accounts.yaml` must be globally unique across Azure.

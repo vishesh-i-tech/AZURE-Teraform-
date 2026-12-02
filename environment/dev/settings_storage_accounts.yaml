@@ -1,6 +1,6 @@
 storage_accounts:
   stsampledevae01:
-    enabled: false
+    enabled: true
     name: "stsampledevae01"
     resource_group_key: "rg-sample-dev-ae-01"
     account_tier: "Standard"
