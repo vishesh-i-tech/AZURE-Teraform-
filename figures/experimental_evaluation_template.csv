@@ -1,0 +1,8 @@
+approach,trial_id,date_ist,validate_or_policy_s,plan_s,apply_or_portal_s,total_s,resources_deployed,outcome,notes
+Terraform_Local_CLI,T1,2026-12-02,0.00,9.24,114.37,123.60,9,Success,Validate+Plan combined=9.24s; Key Vault kv-aziac-dev-vishesh01
+Terraform_GitHub_CI_PartA,CI1,2026-12-02,10.00,47.00,139.00,196.00,9,Success,Commit 6d3cc9a; active job sum=196s (runner setup queued UI total 14m48s)
+Terraform_GitHub_CI_Full,CI2,2026-12-02,14.00,53.00,144.00,221.00,9,Success,Commit db00513; active job sum=211s; UI total=221s; 6/6 post-deploy audit PASS
+Terraform_PreDeploy_Check,Pre1,2026-12-02,,,0.00,,0,Blocked_PreApply,Initial Key Vault password met 2/4 Windows complexity rules; caught before apply
+Manual_Azure_Portal,M1,TBD,,,,,,Pending,To be measured across equivalent 9 resources in Central India
+Manual_Azure_Portal,M2,TBD,,,,,,Pending,To be measured across equivalent 9 resources in Central India
+Manual_Azure_Portal,M3,TBD,,,,,,Pending,To be measured across equivalent 9 resources in Central India
