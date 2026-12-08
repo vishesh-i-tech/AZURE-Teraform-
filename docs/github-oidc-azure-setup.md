@@ -57,13 +57,21 @@ subject.
 
 ### Pushes to `main`
 
+GitHub's exact OIDC subject is sometimes repository-ID qualified. Use the
+`subject` shown in the failed `azure/login` output. For this repository, the
+observed subject is:
+
+```text
+repo:vishesh-i-tech@241993820/AZURE-Teraform-@1378207199:ref:refs/heads/main
+```
+
 ```bash
 az ad app federated-credential create \
   --id "$appId" \
   --parameters '{
     "name": "github-main",
     "issuer": "https://token.actions.githubusercontent.com",
-    "subject": "repo:vishesh-i-tech/AZURE-Teraform-:ref:refs/heads/main",
+    "subject": "repo:vishesh-i-tech@241993820/AZURE-Teraform-@1378207199:ref:refs/heads/main",
     "audiences": ["api://AzureADTokenExchange"]
   }'
 ```
@@ -180,6 +188,21 @@ az role assignment list \
 Run the workflow manually from the GitHub Actions page. The `Login to Azure`
 step should succeed and the `Verify Azure CLI Session` step should show the
 expected subscription.
+
+If Azure reports `No matching federated identity record found`, copy the exact
+value after `presented assertion subject` from the GitHub Actions error. The
+federated credential's subject must match that complete value character for
+character. Its issuer must be:
+
+```text
+https://token.actions.githubusercontent.com
+```
+
+Its audience must be:
+
+```text
+api://AzureADTokenExchange
+```
 
 ## Authentication flow
 
