@@ -95,9 +95,9 @@ az ad app federated-credential create \
 az ad app federated-credential create \
   --id "$appId" \
   --parameters '{
-    "name": "github-dev-environment",
+    "name": "github-dev-environment-id-qualified",
     "issuer": "https://token.actions.githubusercontent.com",
-    "subject": "repo:vishesh-i-tech/AZURE-Teraform-:environment:dev",
+    "subject": "repo:vishesh-i-tech@241993820/AZURE-Teraform-@1378207199:environment:dev",
     "audiences": ["api://AzureADTokenExchange"]
   }'
 ```
