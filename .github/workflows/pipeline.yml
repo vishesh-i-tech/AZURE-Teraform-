@@ -17,9 +17,15 @@ on:
         options:
           - plan
           - apply
+      destroy:
+        description: "Destroy the managed dev infrastructure"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   ci_validate:
@@ -60,17 +66,46 @@ jobs:
   plan:
     name: Terraform Plan (Key Vault + Azure)
     needs: ci_validate
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_dispatch' || inputs.destroy == false
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install YAML Validation Dependencies
+        run: pip install pyyaml
+
       - name: Pre-Terraform YAML Schema and Security Policy Check
         run: python scripts/validate_yaml.py --env dev
 
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
       - name: Verify Azure CLI Session
         run: az account show --query "{name:name, id:id, state:state}" -o table
+
+      - name: Ensure Terraform State Container Exists
+        run: |
+          az storage container create \
+            --name terraform-state \
+            --account-name savishuterraformstate01 \
+            --auth-mode login \
+            --only-show-errors
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.16.2"
 
       - name: Terraform Init
         working-directory: terraform
@@ -83,18 +118,36 @@ jobs:
   apply:
     name: Deploy to Azure (dev)
     needs: plan
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     environment: dev
     if: >
       github.ref == 'refs/heads/main' &&
+      inputs.destroy == false &&
       (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'apply'))
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
       - name: Verify Azure CLI Session
         run: az account show --query "{name:name, id:id, state:state}" -o table
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.16.2"
 
       - name: Terraform Init
         working-directory: terraform
@@ -114,3 +167,41 @@ jobs:
           name: deployment-audit-report
           path: reports/
           retention-days: 30
+
+  destroy:
+    name: Destroy Azure Infrastructure (dev)
+    needs: ci_validate
+    runs-on: ubuntu-latest
+    environment: dev
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.destroy == true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Verify Azure CLI Session
+        run: az account show --query "{name:name, id:id, state:state}" -o table
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.16.2"
+
+      - name: Terraform Init
+        working-directory: terraform
+        run: terraform init -input=false
+
+      - name: Preview Terraform Destroy
+        working-directory: terraform
+        run: terraform plan -destroy -input=false -no-color
+
+      - name: Terraform Destroy
+        working-directory: terraform
+        run: terraform destroy -auto-approve -input=false

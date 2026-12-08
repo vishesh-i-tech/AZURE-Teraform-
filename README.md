@@ -15,7 +15,7 @@ This repository provides a reusable, configuration-driven Infrastructure-as-Code
 ```text
 .
 ├── .github/workflows/
-│   └── terraform.yml                     # CI/CD pipeline (schema/policy check, fmt, validate, plan, apply, audit)
+│   └── pipeline.yml                      # CI/CD pipeline (schema/policy check, fmt, validate, plan, apply, audit)
 ├── environment/
 │   └── dev/
 │       ├── settings_main.yaml            # Global location, tags, and Key Vault reference
@@ -109,20 +109,22 @@ terraform destroy
 
 ## GitHub Actions CI/CD Setup
 
-The workflow `.github/workflows/terraform.yml` runs a hybrid pipeline:
+The workflow `.github/workflows/pipeline.yml` runs a hybrid pipeline:
 1. **`ci_validate`** (`ubuntu-latest`): runs `python scripts/validate_yaml.py --env dev`, `terraform fmt -check -recursive`, `terraform init -backend=false`, and `terraform validate` with no Azure credentials required.
-2. **`plan`** (`self-hosted`): re-checks YAML policy, verifies the authorized `az login` session, runs `terraform init`, and executes `terraform plan` (retrieving `vm-admin-password` live from `kv-aziac-dev-vishesh01`).
-3. **`apply`** (`self-hosted`, `environment: dev`): runs `terraform apply -auto-approve`, runs `python scripts/post_deploy_audit.py --env dev`, and uploads the audit report artifact. Enable **Required reviewers** in GitHub **Settings → Environments → `dev`** to enforce human approval before `apply`.
+2. **`plan`** (`ubuntu-latest`): re-checks YAML policy, signs in to Azure through OIDC, runs `terraform init`, and executes `terraform plan` (retrieving `vm-admin-password` live from `kv-aziac-dev-vishesh01`).
+3. **`apply`** (`ubuntu-latest`, `environment: dev`): signs in through OIDC, runs `terraform apply -auto-approve`, runs `python scripts/post_deploy_audit.py --env dev`, and uploads the audit report artifact. Enable **Required reviewers** in GitHub **Settings → Environments → `dev`** to enforce human approval before `apply`.
 
-Setup steps for the self-hosted runner:
-1. Ensure this host is signed in with `az login` and has `get`/`list` access to `kv-aziac-dev-vishesh01`.
-2. In GitHub **Settings → Actions → Runners → New self-hosted runner**, configure and start the runner on this Windows machine.
-3. *(Optional)* In **Settings → Environments → `dev`**, add Required Reviewers to pause before `apply`.
-4. *(If using GitHub-hosted `ubuntu-latest` for `plan`/`apply` in an organization/owner subscription instead, create a Service Principal with `Contributor` + Key Vault `get`/`list` access and use `azure/login@v2` with `AZURE_CREDENTIALS`.)*
+Setup steps for GitHub-hosted runners:
+1. Create a Microsoft Entra application/service principal and configure an OIDC federated credential for this GitHub repository and the `dev` environment.
+2. Give the identity the Azure permissions needed to create the configured resources, `get` access to the VM password secret in `kv-aziac-dev-vishesh01`, and **Storage Blob Data Contributor** access to `savishuterraformstate01`.
+3. Add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` as GitHub Actions secrets or environment secrets.
+4. *(Optional)* In **Settings → Environments → `dev`**, add Required Reviewers to pause before `apply`.
+
+Terraform state is stored remotely in storage account `savishuterraformstate01`, container `terraform-state`, under the key `dev.terraform.tfstate`. The plan job creates the container if it does not already exist.
 
 ## Security Baseline and Current Limitations
 
 - **Built-in storage security defaults**: `modules/storage_account/main.tf` enforces `min_tls_version = "TLS1_2"` and `allow_nested_items_to_be_public = false`; `settings_storage_accounts.yaml` sets `public_network_access_enabled: false` and the module defaults `shared_access_key_enabled = false`.
-- **Single environment & local state**: Only the `dev` environment is configured (`locals.tf` uses `../environment/dev` with local `terraform.tfstate`). Keep `*.tfstate*` excluded via `.gitignore` because retrieved secrets appear in state. Because remote state is outside current scope, automated CI `apply` runs expect a clean target resource group (clean up `rg-sample-dev-ae-01` after testing CI deployment).
+- **Single environment & sensitive remote state**: Only the `dev` environment is configured (`locals.tf` uses `../environment/dev`). Terraform state is stored in `savishuterraformstate01`; restrict access because retrieved secrets can appear in state. Keep `*.tfstate*` excluded from Git.
 - **Windows VM only**: `modules/virtual_machine` provisions Windows Server 2022 Datacenter Azure Edition (`computer_name` must be 1–15 characters).
 - **Globally unique storage name**: `name` in `environment/dev/settings_storage_accounts.yaml` must be globally unique across Azure.
