@@ -2,9 +2,14 @@
 **/.terraform/*
 **/.terraform/
 
-# .tfstate files
+# .tfstate files and state lock info
 *.tfstate
 *.tfstate.*
+.terraform.tfstate.lock.info
+
+# Saved Terraform plan files (can contain Key Vault secrets in plaintext)
+*.tfplan
+tfplan
 
 # Crash log files
 crash.log
@@ -24,5 +29,26 @@ override.tf.json
 .terraformrc
 terraform.rc
 
+# Ignore local environment, secret, key, certificate, and Azure CLI credential files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.pub
+*credentials*.json
+*secret*.json
+.azure/
+
+# Ignore Python bytecode cache
+__pycache__/
+*.py[cod]
+
 # Ignore generated deployment audit reports
 reports/
+
+# Ignore raw unredacted local screenshots
+/screenshots/
