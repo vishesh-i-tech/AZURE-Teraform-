@@ -122,8 +122,9 @@ jobs:
     environment: dev
     if: >
       github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
       inputs.destroy == false &&
-      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.action == 'apply'))
+      inputs.action == 'apply'
 
     steps:
       - name: Checkout repository
