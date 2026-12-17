@@ -3,5 +3,5 @@ resource_groups:
     enabled: true
     name: "rg-sample-dev-ae-01"
   rg-sample-dev-ae-02:
-    enabled: false
+    enabled: true
     name: "rg-sample-dev-ae-02"
