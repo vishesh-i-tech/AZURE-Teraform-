@@ -11,43 +11,6 @@ This repository provides a reusable, configuration-driven Infrastructure-as-Code
 - **Azure Subscription**: Active Azure subscription
 - **Azure Key Vault & Remote State Storage**: Prerequisite vault (`kv-aziac-dev-vishesh01`) storing the Windows VM administrator password secret, and remote state storage account (`savishuterraformstate01`) in dedicated resource group `rg-iac-kv-dev-01`
 
-## Folder Structure
-
-```text
-.
-├── .github/workflows/
-│   └── pipeline.yml                       # CI/CD pipeline (validate, OIDC plan, apply + audit, destroy)
-├── docs/
-│   ├── github-oidc-azure-setup.md         # Microsoft Entra ID OIDC setup guide for GitHub Actions
-│   └── screenshots/                       # Redacted CI/CD and Azure Portal verification screenshots
-├── environment/
-│   └── dev/
-│       ├── settings_main.yaml             # Global location, tags, and Key Vault reference
-│       ├── settings_resource_groups.yaml  # Resource group definitions
-│       ├── settings_vnet.yaml             # Virtual network and subnet definitions
-│       ├── settings_storage_accounts.yaml # Storage account, container, and file share settings
-│       └── settings_virtual_machines.yaml # Windows VM definitions (reference keys, no secrets)
-├── figures/                               # Architecture diagrams and experimental evaluation logs
-├── modules/
-│   ├── resource_group/                    # azurerm_resource_group
-│   ├── virtual_network/                   # azurerm_virtual_network + azurerm_subnet
-│   ├── storage_account/                   # azurerm_storage_account + containers + file shares
-│   └── virtual_machine/                   # azurerm_public_ip + azurerm_network_interface + azurerm_windows_virtual_machine
-├── scripts/
-│   ├── validate_yaml.py                   # Pre-Terraform YAML schema and static security policy validator
-│   └── post_deploy_audit.py               # Post-deployment Azure security check and audit report generator
-└── terraform/
-    ├── .terraform.lock.hcl                # Provider lockfile (hashicorp/azurerm 5.5.0)
-    ├── terraform.tf                       # Terraform, azurerm provider, and azurerm remote backend config
-    ├── locals.tf                          # Loads and merges environment/dev/settings*.yaml via yamldecode()
-    ├── variables.tf                       # Optional variable overrides (subscription_id, vm_admin_password, key_vault_*)
-    ├── outputs.tf                         # Root outputs
-    ├── resource_groups.tf                 # Instantiates resource_group modules via for_each
-    ├── virtual_networks.tf                # Instantiates virtual_network modules and maps subnet IDs
-    ├── storage_accounts.tf                # Instantiates storage_account modules
-    └── virtual_machines.tf                # Conditionally reads Key Vault secret & instantiates VM modules
-```
-
 ## YAML Configuration Fields
 
 All `environment/dev/settings*.yaml` files are merged by `terraform/locals.tf` using `yamldecode()`. Each resource block uses `enabled: true | false` so resources can be toggled without editing `.tf` code:
