@@ -1,9 +1,0 @@
-approach,trial_id,date_ist,validate_or_policy_s,plan_s,apply_or_portal_s,total_s,resources_deployed,outcome,notes
-Terraform_Local_CLI,T1,2026-12-02,0.00,9.24,114.37,123.60,9,Success,Validate+Plan combined=9.24s; Key Vault kv-aziac-dev-vishesh01
-Terraform_GitHub_CI_PartA,CI1,2026-12-02,10.00,47.00,139.00,196.00,9,Success,Commit 6d3cc9a; active job sum=196s (runner setup queued UI total 14m48s)
-Terraform_GitHub_CI_Full,CI2,2026-12-02,14.00,53.00,144.00,221.00,9,Success,Commit db00513; active job sum=211s; UI total=221s; 6/6 post-deploy audit PASS
-Terraform_PreDeploy_Check,Pre1,2026-12-02,,,0.00,,0,Blocked_PreApply,Initial Key Vault password met 2/4 Windows complexity rules; caught before apply
-Manual_Azure_Portal,M1_Attempt1,2026-12-07,,,,,9,Failed_Audit,Missed disabling allowSharedKeyAccess and publicNetworkAccess on stsampledevae01 (left at Portal defaults); deleted RG and retried
-Manual_Azure_Portal,M1,2026-12-07,,,742.00,742.00,9,Success,12 min 22 sec clean re-run across 9 resources in Central India; excludes ~4-7 min RG deletion wait
-Manual_Azure_Portal,M2,2026-12-07,,,618.00,618.00,9,Success,10 min 18 sec active creation across 9 resources in Central India; excludes ~4-7 min RG deletion wait
-Manual_Azure_Portal,M3,2026-12-07,,,564.00,564.00,9,Success,9 min 24 sec active creation across 9 resources in Central India; mean M1-M3=641.3s (~10.7 min); 3/4 attempts succeeded (75.0%)
